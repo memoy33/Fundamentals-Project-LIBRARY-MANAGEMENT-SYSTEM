@@ -1,0 +1,220 @@
+//#include <iostream>
+//#include <string>
+//
+//using namespace std;
+//
+//
+//int ids[100];
+//string titles[100];
+//string authors[100];
+//bool isAvailable[100];
+//int booksCount = 0; 
+//
+//int findBookById(int id) 
+//{
+//    for (int i = 0; i < booksCount; i = i + 1)
+//    {
+//        if (ids[i] == id) 
+//        {
+//            return i; 
+//        }
+//    }
+//    return -1; 
+//}
+//
+//
+//void addBook()
+//{
+//    if (booksCount < 100)
+//    {
+//        int newID;
+//        cout << "Enter Book ID: ";
+//        cin >> newID;
+//
+//        int foundIndex = findBookById(newID);
+//        if (foundIndex >= 0) 
+//        { 
+//            cout << "Error: This ID already exists " << endl;
+//            return;
+//        }
+//
+//        ids[booksCount] = newID;
+//        cin.ignore();
+//        cout << "Enter Title: ";
+//        getline(cin, titles[booksCount]);
+//        cout << "Enter Author: ";
+//        getline(cin, authors[booksCount]);
+//
+//        isAvailable[booksCount] = true;
+//        booksCount = booksCount + 1;
+//        cout << "Book added successfully " << endl;
+//    }
+//    else
+//    {
+//        cout << "Library is full " << endl;
+//    }
+//}
+//
+//
+//void displayBooks()
+//{
+//    if (booksCount == 0)
+//    {
+//        cout << "Library is empty " << endl;
+//        return;
+//    }
+//    cout << endl << "--- Available Books List ---" << endl;
+//    for (int i = 0; i < booksCount; i = i + 1) 
+//    {
+//        if (isAvailable[i] == true)
+//        {
+//            cout << "ID: " << ids[i] << " | Title: " << titles[i] << " | Author: " << authors[i] << endl;
+//        }
+//    }
+//}
+//
+//
+//void borrowBook() 
+//{
+//    int id;
+//    cout << "Enter Book ID to borrow: ";
+//    cin >> id;
+//    int index = findBookById(id);
+//
+//    if (index >= 0)
+//    {
+//        if (isAvailable[index] == true) 
+//        {
+//            isAvailable[index] = false;
+//            cout << "Book borrowed successfully " << endl;
+//        }
+//        else 
+//        {
+//            cout << "Sorry, this book is already borrowed " << endl;
+//        }
+//    }
+//    else
+//    {
+//        cout << "Book not found " << endl;
+//    }
+//}
+//
+//
+//void returnBook()
+//{
+//    int id;
+//    cout << "Enter Book ID to return: ";
+//    cin >> id;
+//    int index = findBookById(id);
+//
+//    if (index >= 0)
+//    {
+//        if (isAvailable[index] == false)
+//        {
+//            isAvailable[index] = true;
+//            cout << "Book returned successfully " << endl;
+//        }
+//        else
+//        {
+//            cout << "Book is already in the library " << endl;
+//        }
+//    }
+//    else
+//    {
+//        cout << "Book not found " << endl;
+//    }
+//}
+//
+//void updateBook()
+//{
+//    int id;
+//    cout << "Enter Book ID to update: ";
+//    cin >> id;
+//    int index = findBookById(id);
+//
+//    if (index >= 0)
+//    {
+//        cin.ignore();
+//        cout << "Enter New Title: ";
+//        getline(cin, titles[index]);
+//        cout << "Enter New Author: ";
+//        getline(cin, authors[index]);
+//        cout << "Book updated successfully " << endl;
+//    }
+//    else 
+//    {
+//        cout << "Book not found " << endl;
+//    }
+//}
+//void removeBook()
+//{
+//    int id;
+//    cout << "Enter Book ID to remove: ";
+//    cin >> id;
+//    int index = findBookById(id);
+//
+//    if (index >= 0)
+//    {
+//        for (int i = index; i < booksCount - 1; i = i + 1)
+//        {
+//            ids[i] = ids[i + 1];
+//            titles[i] = titles[i + 1];
+//            authors[i] = authors[i + 1];
+//            isAvailable[i] = isAvailable[i + 1];
+//        }
+//        booksCount = booksCount - 1;
+//        cout << "Book removed successfully " << endl;
+//    }
+//    else {
+//        cout << "Book not found " << endl;
+//    }
+//}
+//
+//int main()
+//{
+//    cout << "        made by: Youssef Alaa        " << endl;
+//    cout << "======================================" << endl;
+//    cout << "     _       _       ______  __    __ " << endl;
+//    cout << "    / \\     | |     |  ____| \\ \\  / / " << endl;
+//    cout << "   / ^ \\    | |     | |__     \\ \\/ /  " << endl;
+//    cout << "  / /_\\ \\   | |     |  __|     >  <   " << endl;
+//    cout << " / _____ \\  | |____ | |____   / /\\ \\  " << endl;
+//    cout << "/_/     \\_\\ |______||______| /_/  \\_\\ " << endl;
+//    cout << endl;
+//    cout << "      ALEX LIBRARY MANAGEMENT SYSTEM  " << endl;
+//    cout << "======================================" << endl;
+//
+//    int choice;
+//    bool keepRunning = true; 
+//
+//    do 
+//    {
+//        cout << endl << "1. Add New Book" << endl;
+//        cout << "2. Update Book" << endl;
+//        cout << "3. Remove Book" << endl;
+//        cout << "4. Borrow Book" << endl;
+//        cout << "5. Return Book" << endl;
+//        cout << "6. Display Available Books" << endl;
+//        cout << "0. Exit" << endl;
+//        cout << "Choice: ";
+//        cin >> choice;
+//
+//        switch (choice) 
+//        {
+//        case 1: addBook(); break;
+//        case 2: updateBook(); break;
+//        case 3: removeBook(); break;
+//        case 4: borrowBook(); break;
+//        case 5: returnBook(); break;
+//        case 6: displayBooks(); break;
+//        case 0:
+//            cout << "Exiting... Goodbye " << endl;
+//            keepRunning = false; 
+//            break;
+//        default:
+//            cout << "Invalid choice! Try again " << endl;
+//        }
+//    } while (keepRunning == true); 
+//
+//    return 0;
+//}
